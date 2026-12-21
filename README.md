@@ -1,5 +1,3 @@
-# vyom-sar
-NIT TRICHY HACKATHON
 # VYOM-SAR
 
 **LEO Satellite-Based Maritime Search & Rescue System** — frontend for the INGENIUM'27 Space Technology hackathon at NIT Trichy.
