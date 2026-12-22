@@ -1,0 +1,25 @@
+# Render Blueprint for the VYOM-SAR Phase 1 backend.
+# The service builds the Docker image in backend/ and reads PORT from Render.
+services:
+  - type: web
+    name: vyom-sar-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: TICK_INTERVAL_SEC
+        value: "2"
+      - key: ENV_PROVIDER
+        value: synthetic
+      - key: SIM_SEED
+        value: "2701"
+      # Set these in the Render dashboard to your deployed frontend origin(s),
+      # for example https://vyom-sar.onrender.com. Do not use * in production.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WS_ALLOWED_ORIGINS
+        sync: false
